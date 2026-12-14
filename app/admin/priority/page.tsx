@@ -191,7 +191,7 @@ export default function AdminPriorityPage() {
             hint: "Open urgent",
             className:
               "border-teal-200/70 bg-gradient-to-br from-teal-50 to-white dark:border-teal-500/25 dark:from-teal-500/15 dark:to-[var(--surface-solid)]",
-            valueClass: "text-teal-800 dark:text-teal-100",
+            valueClass: "text-teal-800",
           },
           {
             label: "Critical",
@@ -199,7 +199,7 @@ export default function AdminPriorityPage() {
             hint: "Escalate first",
             className:
               "border-rose-200/80 bg-gradient-to-br from-rose-50 to-white dark:border-rose-500/30 dark:from-rose-500/15 dark:to-[var(--surface-solid)]",
-            valueClass: "text-rose-700 dark:text-rose-200",
+            valueClass: "text-rose-700",
           },
           {
             label: "High",
@@ -207,7 +207,7 @@ export default function AdminPriorityPage() {
             hint: "Same-day triage",
             className:
               "border-amber-200/80 bg-gradient-to-br from-amber-50 to-white dark:border-amber-500/30 dark:from-amber-500/15 dark:to-[var(--surface-solid)]",
-            valueClass: "text-amber-800 dark:text-amber-100",
+            valueClass: "text-amber-800",
           },
           {
             label: "Evidence risk",
@@ -256,7 +256,7 @@ export default function AdminPriorityPage() {
           <section className="overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface-solid)] shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-gradient-to-r from-rose-50/80 via-transparent to-teal-50/40 px-4 py-3 dark:from-rose-500/10 dark:to-teal-500/5 sm:px-5">
               <div className="flex items-center gap-2">
-                <span className="grid h-8 w-8 place-items-center rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300">
+                <span className="grid h-8 w-8 place-items-center rounded-xl bg-rose-500/15 text-rose-600">
                   <Flame className="h-4 w-4" />
                 </span>
                 <div>
@@ -324,7 +324,7 @@ export default function AdminPriorityPage() {
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             {isTop ? (
-                              <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-700 dark:text-rose-200">
+                              <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-700">
                                 Escalate now
                               </span>
                             ) : null}
@@ -372,7 +372,7 @@ export default function AdminPriorityPage() {
                           {score}
                         </span>
                         {report.priority === "critical" ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-700 dark:text-rose-200">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-700">
                             <AlertTriangle className="h-3 w-3" />
                             Critical
                           </span>
