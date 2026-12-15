@@ -8,8 +8,8 @@ export default function HomePage() {
     <section className="relative overflow-hidden">
       <div className="absolute inset-0">
         <Image
-          src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=2000&q=80"
-          alt="Mumbai city skyline and urban infrastructure"
+          src={`${siteConfig.mumbaiHero.src}?auto=format&fit=crop&w=2000&q=80`}
+          alt={siteConfig.mumbaiHero.alt}
           fill
           priority
           className="object-cover"

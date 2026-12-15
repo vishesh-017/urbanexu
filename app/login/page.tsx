@@ -10,6 +10,7 @@ import { UrbanexusLogo } from "@/components/brand/urbanexus-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { siteConfig } from "@/config/site";
 import type { SessionUser } from "@/types";
 
 type LoginResponse = {
@@ -84,8 +85,8 @@ export default function LoginPage() {
       <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-2">
         <section className="relative hidden overflow-hidden lg:block">
           <Image
-            src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80"
-            alt="Mumbai urban skyline"
+            src={`${siteConfig.mumbaiHero.src}?auto=format&fit=crop&w=1600&q=80`}
+            alt={siteConfig.mumbaiHero.alt}
             fill
             className="object-cover"
             priority
