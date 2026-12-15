@@ -209,18 +209,33 @@ export default function AdminDatabasePage() {
           <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
             <p className="font-semibold">Secret key not loaded on this server</p>
             <p className="mt-1 text-amber-900/90">
-              In Vercel → Project → Settings → Environment Variables, add{" "}
-              <code className="rounded bg-white/80 px-1">SUPABASE_SECRET_KEY</code>{" "}
-              <em>and</em>{" "}
-              <code className="rounded bg-white/80 px-1">
-                SUPABASE_SERVICE_ROLE_KEY
-              </code>{" "}
-              with the same <code className="rounded bg-white/80 px-1">sb_secret_…</code>{" "}
-              value (Production + Preview). Then <strong>Redeploy</strong>.
-              Locally: put it in{" "}
-              <code className="rounded bg-white/80 px-1">.env.local</code> and
-              restart <code className="rounded bg-white/80 px-1">npm run dev</code>.
+              Add{" "}
+              <code className="rounded bg-white/80 px-1">SUPABASE_SERVICE_ROLE_KEY</code>{" "}
+              (or <code className="rounded bg-white/80 px-1">SUPABASE_SECRET_KEY</code>)
+              with your <code className="rounded bg-white/80 px-1">sb_secret_…</code> value.
+              Do <strong>not</strong> prefix secrets with{" "}
+              <code className="rounded bg-white/80 px-1">NEXT_PUBLIC_</code>.
             </p>
+            <p className="mt-2 text-amber-900/90">
+              <strong>AWS Amplify:</strong> App settings → Environment variables (for branch{" "}
+              <code className="rounded bg-white/80 px-1">main</code>), then redeploy.
+              This repo includes <code className="rounded bg-white/80 px-1">amplify.yml</code>{" "}
+              so server-only keys are written into <code className="rounded bg-white/80 px-1">.env.production</code>{" "}
+              at build time — pull latest, push, and run a new build if you just added keys.
+            </p>
+            <p className="mt-2 text-amber-900/90">
+              <strong>Vercel:</strong> Project → Settings → Environment Variables, then{" "}
+              <strong>Redeploy</strong>. Locally:{" "}
+              <code className="rounded bg-white/80 px-1">.env.local</code> + restart{" "}
+              <code className="rounded bg-white/80 px-1">npm run dev</code>.
+            </p>
+            {status.env.present ? (
+              <p className="mt-2 text-xs text-amber-900/80">
+                Server sees: SERVICE_ROLE{" "}
+                {status.env.present.SUPABASE_SERVICE_ROLE_KEY ? "yes" : "no"}, SECRET{" "}
+                {status.env.present.SUPABASE_SECRET_KEY ? "yes" : "no"}
+              </p>
+            ) : null}
           </div>
         ) : null}
       </section>

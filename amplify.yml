@@ -1,0 +1,24 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        # Next.js on Amplify only auto-inlines NEXT_PUBLIC_* at build time.
+        # Server-only keys must land in .env.production or API routes see undefined.
+        # https://docs.aws.amazon.com/amplify/latest/userguide/ssr-environment-variables.html
+        - echo "EXA_API_KEY=$EXA_API_KEY" >> .env.production
+        - echo "SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY" >> .env.production
+        - echo "SUPABASE_SECRET_KEY=$SUPABASE_SECRET_KEY" >> .env.production
+        - test -n "$SUPABASE_SERVICE_ROLE_KEY" -o -n "$SUPABASE_SECRET_KEY" || (echo "ERROR Set SUPABASE_SERVICE_ROLE_KEY (sb_secret) in Amplify env vars" && exit 1)
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*
