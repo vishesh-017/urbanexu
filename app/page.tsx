@@ -5,10 +5,10 @@ import { siteConfig } from "@/config/site";
 
 export default function HomePage() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0">
+    <section className="relative min-h-[calc(100vh-4rem)] overflow-hidden">
+      <div className="absolute inset-0 z-0" aria-hidden>
         <Image
-          src={`${siteConfig.mumbaiHero.src}?auto=format&fit=crop&w=2000&q=80`}
+          src={siteConfig.mumbaiHero.src}
           alt={siteConfig.mumbaiHero.alt}
           fill
           priority
@@ -19,7 +19,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(43,181,174,0.22),transparent_40%)]" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col justify-center px-4 py-16 sm:px-6">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col justify-center px-4 py-16 sm:px-6">
         <div className="mb-6">
           <UrbanexusLogo inverted size="lg" />
         </div>

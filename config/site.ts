@@ -10,9 +10,9 @@ export const siteConfig = {
     lng: 72.8777,
   },
   mapZoom: 11,
-  /** Hero/backdrop — Bandra–Worli Sea Link, Mumbai (Unsplash). */
+  /** Hero/backdrop — Mumbai skyline (bundled under public/images). */
   mumbaiHero: {
-    src: "https://images.unsplash.com/photo-1566552881560-510be13e0201",
-    alt: "Bandra-Worli Sea Link and Mumbai coastline",
+    src: "/images/mumbai-hero.jpg",
+    alt: "",
   },
 } as const;

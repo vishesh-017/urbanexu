@@ -83,9 +83,9 @@ export default function LoginPage() {
   return (
     <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden">
       <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-2">
-        <section className="relative hidden overflow-hidden lg:block">
+        <section className="relative hidden overflow-hidden lg:block" aria-hidden>
           <Image
-            src={`${siteConfig.mumbaiHero.src}?auto=format&fit=crop&w=1600&q=80`}
+            src={siteConfig.mumbaiHero.src}
             alt={siteConfig.mumbaiHero.alt}
             fill
             className="object-cover"
